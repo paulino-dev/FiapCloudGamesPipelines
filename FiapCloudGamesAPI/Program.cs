@@ -56,11 +56,12 @@ builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen(c =>
 {
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "FIAP Cloud Games - Teste", Version = "1.0" });
 
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         In = ParameterLocation.Header,
-        Description = "Por favor, insira 'Bearer' [espaço] e o token JWT",
+        Description = "Por favor, insira 'Bearer' [espaÃ§o] e o token JWT",
         Name = "Authorization",
         Type = SecuritySchemeType.ApiKey
     });
@@ -97,7 +98,7 @@ builder.Services.AddMemoryCache();
 
 var app = builder.Build();
 
-app.MapGet("/", () => Results.Text("Bem-vindo à FiapCloudGamesAPI!", "text/plain"));
+app.MapGet("/", () => Results.Text("Bem-vindo Ã  FiapCloudGamesAPI!", "text/plain"));
 
 // Exibe Swagger em todos os ambientes
 if (app.Environment.IsDevelopment() || app.Environment.IsStaging() || app.Environment.IsProduction())
@@ -105,6 +106,7 @@ if (app.Environment.IsDevelopment() || app.Environment.IsStaging() || app.Enviro
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
+        c.DocumentTitle = "FIAP Cloud Games - Teste";
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "FiapCloudGamesAPI v1");
     });
 }
