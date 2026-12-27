@@ -30,6 +30,7 @@ namespace FiapCloudGamesAPI.Controllers
         [HttpGet("{id}")]
         [Authorize(Policy = "BuscarEmpresasFornecedorasPorId")]
         [SwaggerOperation("Buscar empresa fornecedora por ID")]
+        [SwaggerResponse(200, "Encontrado")]
         public async Task<ActionResult<EmpresaFornecedora>> GetEmpresaFornecedora(long id) => await GetById(id);
 
         [HttpPut("{id}")]
