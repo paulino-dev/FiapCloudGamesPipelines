@@ -17,7 +17,7 @@ namespace FiapCloudGamesAPI.Controllers
     {
         [HttpGet]
         [Authorize(Policy = "BuscarCategorias")]
-        [SwaggerOperation("Buscar todas as categorias")]
+        [SwaggerOperation("Listar as categorias cadastradas")]
         public async Task<ActionResult<IEnumerable<CategoriaDto>>> GetPermissoes() => await GetAll<CategoriaDto>();
 
         [HttpGet("{id}")]
