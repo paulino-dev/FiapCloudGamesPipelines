@@ -25,12 +25,12 @@ namespace FiapCloudGamesAPI.Controllers
         [HttpGet("{id}")]
         [Authorize(Policy = "BuscarJogoPorId")]
         [SwaggerOperation("Buscar jogo por ID")]
-        public async Task<ActionResult<Jogo>> GetJogo(long id) => await GetById(id);
+        public async Task<ActionResult<Jogo>> GetJogo([SwaggerParameter("Número do jogo na lista de jogos.")] long id) => await GetById(id);
 
         [HttpPut("{id}")]
         [Authorize(Policy = "AtualizarJogo")]
         [SwaggerOperation("Atualizar jogo por ID")]
-        public async Task<IActionResult> PutJogo(long id, JogoRequest jogoRequest) =>
+        public async Task<IActionResult> PutJogo([SwaggerParameter("Número do jogo na lista de jogos.")] long id, JogoRequest jogoRequest) =>
             await Update(id, ConvertTypes(jogoRequest));
 
         [HttpPost]
@@ -42,7 +42,7 @@ namespace FiapCloudGamesAPI.Controllers
         [HttpDelete("{id}")]
         [Authorize(Policy = "DeletarJogo")]
         [SwaggerOperation("Deletar jogo por ID")]
-        public async Task<IActionResult> DeleteJogo(long id) => await Delete(id);
+        public async Task<IActionResult> DeleteJogo([SwaggerParameter("Número do jogo na lista de jogos.")] long id) => await Delete(id);
 
         [HttpGet("MeusJogos")]
         [Authorize(Policy = "MeusJogos")]
