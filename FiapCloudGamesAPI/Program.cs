@@ -60,7 +60,7 @@ builder.Services.AddSwaggerGen(c =>
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         In = ParameterLocation.Header,
-        Description = "Por favor, insira 'Bearer' [espaço] e o token JWT",
+        Description = "Cole aqui o seu token, com a palavra Bearer antes.",
         Name = "Authorization",
         Type = SecuritySchemeType.ApiKey
     });
